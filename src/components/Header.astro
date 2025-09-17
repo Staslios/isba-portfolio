@@ -1,0 +1,76 @@
+---
+import Sidebar from "./Sidebar.astro";
+---
+
+<header class="head">
+    <div class="head-left">
+        <h1 class="head-title">Name Surname</h1>
+        <h3 class="head-desc">Vinet vinci</h3>
+    </div>
+    <div class="head-right">
+        <span class="head-ico"></span>
+        <div class="head-menu">
+            <Sidebar />
+        </div>
+    </div>
+</header>
+
+<script>
+    const menuIcon = document.getElementsByClassName("head-ico")[0];
+    const menuOptions = document.getElementsByClassName("head-right")[0];
+
+    menuIcon.addEventListener("click", () => {
+        console.log("Menu icon clicked");
+
+        menuOptions.classList.toggle("open");
+    });
+</script>
+
+<style>
+    .head {
+        margin: 4px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin: 0.4em 1em;
+    }
+
+    .head-ico {
+        display: inline-block;
+        position: relative;
+        background-image: url("./../assets/menu-ico-black.svg");
+        background-repeat: no-repeat;
+        background-size: cover;
+        height: 1.8em;
+        width: 1.8em;
+        z-index: 2;
+        cursor: pointer;
+    }
+    .head-menu {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 0;
+        background-color: white;
+        height: 100%;
+        width: 100%;
+        z-index: 1;
+    }
+
+    .head-menu-list {
+        margin: 6em 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    /* sidebar open / selected state */
+
+    .head-right.open .head-menu {
+        display: block;
+    }
+
+    .head-right.open .head-ico {
+        background-image: url("./../assets/cancel-ico-black.svg");
+    }
+</style>
